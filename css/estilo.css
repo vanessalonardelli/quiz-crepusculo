@@ -1,0 +1,84 @@
+body {
+  font-family: 'Lora', Georgia, serif;
+  color: #e2e8f0;
+  background: radial-gradient(ellipse at top, #3a4a52 0%, #1c2529 50%, #0d1214 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+h1,
+h2 {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+h1 {
+  color: #b91c1c;
+  font-size: 40px;
+  letter-spacing: 3px;
+}
+
+section {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.escondido {
+  display: none;
+}
+
+button {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 18px;
+  background-color: #7f1d1d;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #991b1b;
+}
+
+#progresso {
+  color: #94a3b8;
+}
+
+#alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alternativa {
+  font-family: 'Lora', Georgia, serif;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: left;
+  margin-top: 0;
+}
+
+.alternativa:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.correta {
+  background-color: #2f6b4f;
+}
+
+.errada {
+  background-color: #7f1d1d;
+}
+
+#feedback {
+  font-size: 20px;
+  min-height: 28px;
+}

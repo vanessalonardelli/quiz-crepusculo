@@ -9,7 +9,30 @@
 </head>
 <body>
 
-  <h1>Quiz Crepúsculo</h1>
+    <h1>Quiz Crepúsculo</h1>
+
+  <section id="tela-inicio">
+    <h2>Como jogar</h2>
+    <p>Responda perguntas sobre a saga Crepúsculo.</p>
+    <p>Cada pergunta tem quatro alternativas e só uma está certa.</p>
+    <p>No final, veja quantas você acertou.</p>
+    <button id="botao-comecar">Começar</button>
+  </section>
+
+  <section id="tela-pergunta" class="escondido">
+    <p id="progresso">Pergunta 1 de 10</p>
+    <h2 id="texto-pergunta">Pergunta aqui</h2>
+    <div id="alternativas"></div>
+    <p id="feedback"></p>
+    <button id="botao-proxima">Próxima</button>
+  </section>
+
+  <section id="tela-final" class="escondido">
+    <h2>Fim do quiz!</h2>
+    <p id="pontuacao-final">Você acertou 0 de 10.</p>
+    <p id="mensagem-final"></p>
+    <button id="botao-reiniciar">Jogar de novo</button>
+  </section>
 
   <script src="js/jogo.js"></script>
 </body>

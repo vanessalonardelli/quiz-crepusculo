@@ -128,9 +128,16 @@ function mostrarTela(tela) {
   tela.classList.remove('escondido');
 }
 
+function limparEfeitos() {
+  document.body.classList.remove('olhar-volturi');
+  telaPergunta.classList.remove('tremer');
+  textoFeedback.classList.remove('feedback-acerto', 'feedback-erro');
+}
+
 function mostrarPergunta() {
   const atual = perguntas[estado.indiceAtual];
   estado.respondeu = false;
+  limparEfeitos();
 
   textoProgresso.textContent = 'Pergunta ' + (estado.indiceAtual + 1) + ' de ' + perguntas.length;
   textoPergunta.textContent = atual.pergunta;
@@ -156,6 +163,20 @@ function travarAlternativas() {
   }
 }
 
+function efeitoAcerto(botao) {
+  botao.classList.add('correta', 'brilho');
+  textoFeedback.textContent = 'Acertou!';
+  textoFeedback.classList.add('feedback-acerto');
+}
+
+function efeitoErro(botao) {
+  botao.classList.add('errada');
+  document.body.classList.add('olhar-volturi');
+  telaPergunta.classList.add('tremer');
+  textoFeedback.textContent = 'Errou!';
+  textoFeedback.classList.add('feedback-erro');
+}
+
 function responder(indiceEscolhido, botao) {
   if (estado.respondeu) {
     return;
@@ -166,11 +187,9 @@ function responder(indiceEscolhido, botao) {
 
   if (indiceEscolhido === atual.correta) {
     estado.acertos++;
-    botao.classList.add('correta');
-    textoFeedback.textContent = 'Acertou!';
+    efeitoAcerto(botao);
   } else {
-    botao.classList.add('errada');
-    textoFeedback.textContent = 'Errou!';
+    efeitoErro(botao);
   }
 
   travarAlternativas();
@@ -187,6 +206,7 @@ function proximaPergunta() {
 }
 
 function mostrarResultado() {
+  limparEfeitos();
   mostrarTela(telaFinal);
   textoPontuacao.textContent = 'Você acertou ' + estado.acertos + ' de ' + perguntas.length + '.';
 

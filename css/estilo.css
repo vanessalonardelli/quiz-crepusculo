@@ -1,7 +1,32 @@
+:root,
+.fase-crepusculo {
+  --destaque: #a4462a;
+  --destaque-hover: #bf5533;
+  --brilho-titulo: rgba(205, 225, 220, 0.45);
+}
+
+.fase-lua-nova {
+  --destaque: #46638f;
+  --destaque-hover: #5677a8;
+  --brilho-titulo: rgba(200, 215, 240, 0.55);
+}
+
+.fase-eclipse {
+  --destaque: #8b1e1e;
+  --destaque-hover: #a82525;
+  --brilho-titulo: rgba(220, 70, 50, 0.5);
+}
+
+.fase-amanhecer {
+  --destaque: #b07a26;
+  --destaque-hover: #c98d2e;
+  --brilho-titulo: rgba(255, 210, 140, 0.6);
+}
+
 body {
   font-family: 'Lora', Georgia, serif;
   color: #e6ece8;
-  background: linear-gradient(to bottom, #3b5450 0%, #1f302d 45%, #0f1a18 100%);
+  background-color: #0f1a18;
   min-height: 100vh;
   margin: 0;
   padding: 20px;
@@ -19,6 +44,75 @@ main {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+}
+
+.ceu {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.ceu-crepusculo {
+  background: linear-gradient(to bottom, #3b5450 0%, #1f302d 45%, #0f1a18 100%);
+}
+
+.ceu-lua-nova {
+  background: linear-gradient(to bottom, #1b2a4a 0%, #101a30 50%, #070c18 100%);
+}
+
+.ceu-eclipse {
+  background: linear-gradient(to bottom, #1a0f12 0%, #0d0809 50%, #050304 100%);
+}
+
+.ceu-amanhecer {
+  background: linear-gradient(to bottom, #e9b77a 0%, #a5654a 35%, #3a2a2a 75%, #1a1414 100%);
+}
+
+.fase-crepusculo .ceu-crepusculo,
+.fase-lua-nova .ceu-lua-nova,
+.fase-eclipse .ceu-eclipse,
+.fase-amanhecer .ceu-amanhecer {
+  opacity: 1;
+}
+
+.lua {
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #f5f7fa, #c9d2dc 60%, #9aa6b3);
+  box-shadow: 0 0 40px 10px rgba(220, 230, 245, 0.35);
+  opacity: 0;
+  transition: opacity 1.5s ease, box-shadow 1.5s ease, background 1.5s ease;
+}
+
+.fase-lua-nova .lua {
+  opacity: 1;
+}
+
+.fase-eclipse .lua {
+  opacity: 1;
+  background: #0a0607;
+  box-shadow: 0 0 25px 6px rgba(200, 60, 30, 0.85), 0 0 70px 20px rgba(150, 30, 20, 0.35);
+}
+
+.camada-luzes {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  transition: opacity 1.5s ease;
+}
+
+.fase-lua-nova .camada-luzes,
+.fase-eclipse .camada-luzes {
+  opacity: 0;
+}
+
+.fase-amanhecer .camada-luzes {
+  opacity: 1;
 }
 
 .luzes {
@@ -57,6 +151,11 @@ main {
     radial-gradient(ellipse at 75% 65%, rgba(205, 225, 220, 0.14), transparent 55%),
     radial-gradient(ellipse at 50% 40%, rgba(205, 225, 220, 0.08), transparent 50%);
   animation: deriva 25s ease-in-out infinite alternate;
+  transition: opacity 1.5s ease;
+}
+
+.fase-eclipse .neblina {
+  opacity: 0.4;
 }
 
 @keyframes deriva {
@@ -76,6 +175,11 @@ main {
   height: 35vh;
 }
 
+.pinheiros-fundo,
+.pinheiros-frente {
+  transition: fill 1.5s ease;
+}
+
 .pinheiros-fundo {
   fill: #1a2b28;
   opacity: 0.8;
@@ -84,6 +188,13 @@ main {
 .pinheiros-frente {
   fill: #0a1311;
 }
+
+.fase-lua-nova .pinheiros-fundo { fill: #1a2540; }
+.fase-lua-nova .pinheiros-frente { fill: #070b16; }
+.fase-eclipse .pinheiros-fundo { fill: #1c1012; }
+.fase-eclipse .pinheiros-frente { fill: #060304; }
+.fase-amanhecer .pinheiros-fundo { fill: #3a2622; }
+.fase-amanhecer .pinheiros-frente { fill: #140c0a; }
 
 h1,
 h2 {
@@ -94,13 +205,13 @@ h1 {
   color: #e8efe9;
   font-size: 40px;
   letter-spacing: 4px;
-  text-shadow: 0 0 18px rgba(205, 225, 220, 0.45);
+  text-shadow: 0 0 18px var(--brilho-titulo);
 }
 
 section {
   max-width: 600px;
   margin: 0 auto;
-  background-color: rgba(10, 22, 20, 0.55);
+  background-color: rgba(10, 18, 18, 0.6);
   backdrop-filter: blur(4px);
   border: 1px solid rgba(220, 235, 230, 0.15);
   border-radius: 12px;
@@ -114,7 +225,7 @@ section {
 button {
   font-family: 'Cinzel', Georgia, serif;
   font-size: 18px;
-  background-color: #a4462a;
+  background-color: var(--destaque);
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -124,7 +235,7 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background-color: #bf5533;
+  background-color: var(--destaque-hover);
 }
 
 button:disabled {
@@ -172,6 +283,12 @@ button:disabled {
 
 .feedback-erro {
   color: #e05a4f;
+}
+
+#resumo-fases {
+  list-style: none;
+  padding: 0;
+  line-height: 1.8;
 }
 
 .brilho {

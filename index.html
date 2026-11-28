@@ -10,10 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
+<body class="fase-crepusculo">
 
   <div class="cenario" aria-hidden="true">
-    <div class="luzes"></div>
+    <div class="ceu ceu-crepusculo"></div>
+    <div class="ceu ceu-lua-nova"></div>
+    <div class="ceu ceu-eclipse"></div>
+    <div class="ceu ceu-amanhecer"></div>
+    <div class="lua"></div>
+    <div class="camada-luzes">
+      <div class="luzes"></div>
+    </div>
     <div class="neblina"></div>
     <svg class="pinheiros" viewBox="0 0 1200 300" preserveAspectRatio="none">
       <polygon class="pinheiros-fundo" points="0,300 0,180 40,120 80,190 120,90 170,180 210,110 250,190 300,70 350,180 390,120 430,190 480,100 530,180 570,130 610,190 660,80 710,180 750,120 790,190 840,95 890,180 930,125 970,190 1020,85 1070,180 1110,120 1150,190 1200,110 1200,300" />
@@ -27,23 +34,32 @@
     <section id="tela-inicio">
       <h2>Como jogar</h2>
       <p>Responda perguntas sobre a saga Crepúsculo.</p>
+      <p>São quatro fases, uma para cada livro: Crepúsculo, Lua Nova, Eclipse e Amanhecer.</p>
       <p>Cada pergunta tem quatro alternativas e só uma está certa.</p>
-      <p>No final, veja quantas você acertou.</p>
+      <p>No final, veja quantas você acertou em cada fase.</p>
       <button id="botao-comecar">Começar</button>
     </section>
 
     <section id="tela-pergunta" class="escondido">
-      <p id="progresso">Pergunta 1 de 20</p>
+      <p id="progresso">Fase 1: Crepúsculo · Pergunta 1 de 5</p>
       <h2 id="texto-pergunta">Pergunta aqui</h2>
       <div id="alternativas"></div>
       <p id="feedback"></p>
       <button id="botao-proxima">Próxima</button>
     </section>
 
+    <section id="tela-fase" class="escondido">
+      <h2 id="titulo-fase">Fase concluída</h2>
+      <p id="resultado-fase">Você acertou 0 de 5.</p>
+      <p id="anuncio-fase">Próxima fase: Lua Nova</p>
+      <button id="botao-continuar">Continuar</button>
+    </section>
+
     <section id="tela-final" class="escondido">
       <h2>Fim do quiz!</h2>
       <p id="pontuacao-final">Você acertou 0 de 20.</p>
       <p id="mensagem-final"></p>
+      <ul id="resumo-fases"></ul>
       <button id="botao-reiniciar">Jogar de novo</button>
     </section>
   </main>
